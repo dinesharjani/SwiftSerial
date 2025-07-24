@@ -43,7 +43,7 @@ public class SerialPort {
 
 		#if os(Linux)
 		fileDescriptor = open(path, readWriteParam | O_NOCTTY)
-		#elseif os(OSX)
+		#elseif os(OSX) || targetEnvironment(macCatalyst)
 		fileDescriptor = open(path, readWriteParam | O_NOCTTY | O_EXLOCK)
 		#endif
 
@@ -170,7 +170,7 @@ public class SerialPort {
 		} else {
 			settings.c_cflag &= ~tcflag_t(CRTSCTS)
 		}
-		#elseif os(OSX)
+		#elseif os(OSX) || targetEnvironment(macCatalyst)
 		if useHardwareFlowControl {
 			settings.c_cflag |= tcflag_t(CRTS_IFLOW)
 			settings.c_cflag |= tcflag_t(CCTS_OFLOW)
@@ -207,7 +207,7 @@ public class SerialPort {
 		#if os(Linux)
 		typealias specialCharactersTuple = (VINTR: cc_t, VQUIT: cc_t, VERASE: cc_t, VKILL: cc_t, VEOF: cc_t, VTIME: cc_t, VMIN: cc_t, VSWTC: cc_t, VSTART: cc_t, VSTOP: cc_t, VSUSP: cc_t, VEOL: cc_t, VREPRINT: cc_t, VDISCARD: cc_t, VWERASE: cc_t, VLNEXT: cc_t, VEOL2: cc_t, spare1: cc_t, spare2: cc_t, spare3: cc_t, spare4: cc_t, spare5: cc_t, spare6: cc_t, spare7: cc_t, spare8: cc_t, spare9: cc_t, spare10: cc_t, spare11: cc_t, spare12: cc_t, spare13: cc_t, spare14: cc_t, spare15: cc_t)
 		var specialCharacters: specialCharactersTuple = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) // NCCS = 32
-		#elseif os(OSX)
+		#elseif os(OSX) || targetEnvironment(macCatalyst)
 		typealias specialCharactersTuple = (VEOF: cc_t, VEOL: cc_t, VEOL2: cc_t, VERASE: cc_t, VWERASE: cc_t, VKILL: cc_t, VREPRINT: cc_t, spare1: cc_t, VINTR: cc_t, VQUIT: cc_t, VSUSP: cc_t, VDSUSP: cc_t, VSTART: cc_t, VSTOP: cc_t, VLNEXT: cc_t, VDISCARD: cc_t, VMIN: cc_t, VTIME: cc_t, VSTATUS: cc_t, spare: cc_t)
 		var specialCharacters: specialCharactersTuple = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) // NCCS = 20
 		#endif
