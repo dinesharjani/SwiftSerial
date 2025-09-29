@@ -66,7 +66,10 @@ public class SerialPort {
 				let buffer = UnsafeMutableRawPointer
 					.allocate(byteCount: bufferSize, alignment: 8)
 				let bytesRead = read(fileDescriptor, buffer, bufferSize)
-				guard bytesRead > 0 else { return }
+				guard bytesRead > 0 else {
+					continuation.finish()
+					return
+				}
 				let bytes = Data(bytes: buffer, count: bytesRead)
 				continuation.yield(bytes)
 			}
