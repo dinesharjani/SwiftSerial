@@ -41,11 +41,7 @@ public class SerialPort {
 			readWriteParam = O_RDWR
 		}
 
-		#if os(Linux)
-		fileDescriptor = open(path, readWriteParam | O_NOCTTY)
-		#elseif os(OSX) || targetEnvironment(macCatalyst)
-		fileDescriptor = open(path, readWriteParam | O_NOCTTY | O_EXLOCK)
-		#endif
+		fileDescriptor = open(path, readWriteParam | O_NOCTTY | O_NONBLOCK)
 
 		// Throw error if open() failed
 		if fileDescriptor == PortError.failedToOpen.rawValue {
